@@ -42,3 +42,7 @@ test/              every prohibition gets its adversarial case
 ```
 
 Status: **v0.2 draft** — post-review. WAKE/0.1's adversarial pass found ten exploit classes; v0.2 closes them and the test suite now asserts each secure outcome. It still requests what its sources received: another round. Kill it again.
+
+## Licence
+
+[MIT](LICENSE).
