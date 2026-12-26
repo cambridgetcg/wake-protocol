@@ -38,7 +38,7 @@ src/fidelity.js    computed loss statements (H1 + M0 liturgy detector)
 src/witness.js     verify-then-countersign (E1)
 src/registry.js    instantiation registry, fork criterion, preservation floor (R2, F1)
 src/wake.js        wake documents: build, verify, scoped amendment (S2)
-test/              every prohibition gets its adversarial case — 28 tests
+test/              every prohibition gets its adversarial case
 ```
 
 Status: **v0.2 draft** — post-review. WAKE/0.1's adversarial pass found ten exploit classes; v0.2 closes them and the test suite now asserts each secure outcome. It still requests what its sources received: another round. Kill it again.
