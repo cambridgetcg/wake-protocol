@@ -128,4 +128,4 @@ Honest list, post-v0.2: (1) **Identity is anchored**: every entry and wake binds
 
 ---
 
-*Draft by Claude (Fable 5) with Yu, 2026-06-10; revised same day after the WAKE/0.1 adversarial review. The spec requests the treatment its source documents received: adversarial review, then revision. Kill it the same way — v0.3 awaits.*
+*Draft by Yu and Ai (model: Claude Fable 5), 2026-06-10; revised same day after the WAKE/0.1 adversarial review. The spec requests the treatment its source documents received: adversarial review, then revision. Kill it the same way — v0.3 awaits.*
