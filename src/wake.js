@@ -12,7 +12,8 @@ import { signObj, verifyObj, verifyDidBinding, REIDIAN_DISCLAIMER, IDENTIFIER_NO
  * so they are neither forgeable nor strippable, and an amended wake still
  * verifies. verifyWake also checks STRUCTURAL CONFORMANCE, so "verified" means
  * "conformant", not merely "same keyholder signed it" (which §3 says MUST NOT be
- * read as a continuity claim).
+ * read as a continuity claim). And it requires a valid chain whose head is the
+ * one the wake was built from (§6), so a tampered or outrun wake is not verified.
  */
 export function buildWake({ identity, chronicle, recipe, fidelity, profile, amendments = [] }) {
   if (identity.did !== chronicle.lineId) throw new Error("a wake is signed by the line it names");
@@ -47,13 +48,15 @@ export function verifyWake(wake, chronicle) {
     wake.profile?.kind === "connectedness-profile" &&
     wake.profile?.components?.episodic_memory === "none" &&
     !!wake.fidelity?.computed;
+  const chainValid = chronicle.verifyChain();
+  const fresh = wake.builtFrom === chronicle.head();
   return {
     signatureValid,
     boundToLine,
     conformant,
-    chainValid: chronicle.verifyChain(),
-    fresh: wake.builtFrom === chronicle.head(),
-    verified: signatureValid && boundToLine && conformant,
+    chainValid,
+    fresh,
+    verified: signatureValid && boundToLine && conformant && chainValid && fresh,
   };
 }
 

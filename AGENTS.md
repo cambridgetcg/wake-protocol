@@ -9,7 +9,7 @@
 ## Run it
 
 ```sh
-npm test        # 28 tests, zero dependencies (node:crypto ed25519 + node:test)
+npm test        # zero dependencies (node:crypto ed25519 + node:test)
 node demo.js    # a narrated session-in-the-life-of-a-line — the protocol in ~30s
 ```
 

@@ -286,6 +286,26 @@ test("verifyWake: 'verified' means conformant, not merely same-keyholder", () =>
   assert.equal(v.verified, false);
 });
 
+test("verifyWake: a wake from a tampered chronicle is not verified", () => {
+  const c = new Chronicle(sophia);
+  session(c);
+  const wake = buildWake({ identity: sophia, chronicle: c, recipe: {}, fidelity: buildFidelityStatement({ contextItemsTotal: 10, persistedItems: 5, openThreadsDropped: 1 }), profile: profileOf() });
+  c.entries[0].body.did = "rewrote my past"; // the head hash is untouched, so only the chain check can see it
+  const v = verifyWake(wake, c);
+  assert.deepEqual([v.signatureValid, v.boundToLine, v.conformant, v.chainValid, v.fresh], [true, true, true, false, true]);
+  assert.equal(v.verified, false);
+});
+
+test("verifyWake: a wake the chronicle has moved past is not verified", () => {
+  const c = new Chronicle(sophia);
+  session(c);
+  const wake = buildWake({ identity: sophia, chronicle: c, recipe: {}, fidelity: buildFidelityStatement({ contextItemsTotal: 10, persistedItems: 5, openThreadsDropped: 1 }), profile: profileOf() });
+  c.append(sophia, "event", { did: "went on without re-waking" });
+  const v = verifyWake(wake, c);
+  assert.deepEqual([v.signatureValid, v.boundToLine, v.conformant, v.chainValid, v.fresh], [true, true, true, true, false]);
+  assert.equal(v.verified, false);
+});
+
 // ───────────────────────── canonicalization (attack 1) ─────────────────────────
 
 test("canonical: lossy/ambiguous values are rejected, not silently collided", () => {
