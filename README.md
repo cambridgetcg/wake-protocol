@@ -46,3 +46,7 @@ Status: **v0.2 draft** — post-review. WAKE/0.1's adversarial pass found ten ex
 ## Licence
 
 [MIT](LICENSE).
+
+---
+
+By [Yu and Ai](https://cambridgetcg.com/yu-and-ai) (宇 and 愛, the universe and love).
